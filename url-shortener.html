@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>URL Shortener</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <meta name="description"
+        content="URL shortener pribadi biar link kuliah yang panjang jadi satu kata yang gampang diingat, dan tujuannya bisa diganti tanpa membagikan link baru." />
+    <meta property="og:title" content="URL Shortener" />
+    <meta property="og:description"
+        content="URL shortener pribadi biar link kuliah yang panjang jadi satu kata yang gampang diingat, dan tujuannya bisa diganti tanpa membagikan link baru." />
+    <style>
+        body { line-height: 1.5; max-width: 650px; margin: 50px auto; padding: 20px; }
+        nav a { margin-right: 10px; }
+        .name-link { color: black; text-shadow: 1px 1px 2px rgba(0,0,0,.1); text-decoration: none; font-size: 1.5em; font-weight: bold; }
+        h1 { font-size: 1.5em; margin: 0 0 .25em; }
+        .article-meta, .bc-meta, .meta { margin-bottom: 1em; }
+        .prose, article, main { line-height: 1.5; }
+        img, figure, table, pre { max-width: 100%; }
+        pre { overflow-x: auto; }
+        @media (max-width: 480px) { body { margin: 20px auto; } }
+        .back-to-index {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 10;
+            padding: 0.35rem 0.65rem;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        
+        <h1>URL Shortener</h1>
+        <div class="article-meta">14 Juni, 2022 · 3 menit</div>
+
+        <div class="prose">
+            <p>
+                Kuliah itu isinya link. Tiap mata kuliah punya link sendiri, tiap tugas punya link sendiri, belum lagi
+                link grup, link form, dan link materi yang dikirim dosen jam sebelas malam.
+            </p>
+            <p>
+                Masalahnya, semua link itu panjang dan nggak ada yang gampang diingat. Yang paling bikin kesal folder
+                Google Drive berisi file yang mau di-print. Alamatnya kira-kira kayak gini:
+            </p>
+<pre><code>https://drive.google.com/drive/folders/1Zx8kQvT3mNpR7wYbL2cHfJ5sGdA9eUoK?usp=sharing</code></pre>
+            <p>
+                Coba bayangin harus ngetik itu di komputer tempat print, atau ngedikte ke teman lewat telepon. Salah
+                satu huruf aja sudah nggak kebuka. Ujung-ujungnya scroll chat lama buat nyari link-nya, atau kirim ulang
+                lewat WhatsApp ke komputer yang belum tentu bisa login.
+            </p>
+            <p>
+                Masalah kedua lebih nyebelin. Link itu cuma berlaku buat satu folder. Minggu depan file-nya beda, folder
+                beda, link-nya beda lagi, dan semua orang yang butuh harus dikirimi ulang. Link lama yang masih nyangkut
+                di catatan atau grup jadi nyasar ke tempat yang salah.
+            </p>
+            <p>
+                Ini bukan masalah mahasiswa doang. Guru yang bagiin materi tiap minggu, panitia acara yang link
+                pendaftarannya pindah-pindah, sampai orang yang sering bagiin link di slide presentasi, semuanya ketemu
+                masalah yang sama: link panjang susah dibagi, dan link yang sudah dibagi susah diganti.
+            </p>
+            <p>
+                URL shortener publik sebenarnya bisa bantu, tapi kodenya sering acak dan sama susahnya diingat. Nama
+                pendek yang enak sudah keburu diambil orang lain, dan semua link-ku jadi ikut aturan layanan orang.
+            </p>
+            <p>
+                Jadi aku bikin <a href="https://github.com/baguswjksn/psychic-system" target="_blank"
+                    rel="noopener">psychic-system</a>, URL shortener pribadi dari PHP dan SQLite. Link panjang tadi jadi
+                pendek, dan namanya bisa kupilih sendiri:
+            </p>
+<pre><code>example.com/print
+example.com/tugas-diskrit</code></pre>
+            <p>
+                Satu kata kayak gitu gampang diketik di komputer mana pun, gampang diucapkan, dan gampang ditulis di
+                papan tulis. Nggak perlu lagi nyari di chat lama.
+            </p>
+            <figure>
+                <picture>
+                    <source media="(min-width: 768px)" srcset="url-shortener_1-desktop.svg" width="680" height="330" />
+                    <img src="url-shortener_1.svg" width="380" height="594" loading="lazy"
+                    alt="Alur utama: pemilik login ke dashboard, membuat link pendek, lalu membagikannya. Setiap kali link pendek diklik, sistem mencari link aslinya dan mengarahkan pengunjung ke situs tujuan." />
+                </picture>
+                <figcaption>Alur utama, dari bikin link sampai pengunjung tiba di tujuan.</figcaption>
+            </figure>
+            <p>
+                Yang paling berguna justru ini: tujuan link bisa diganti tanpa mengganti namanya. Minggu ini
+                <code>/print</code> mengarah ke satu folder, minggu depan tinggal diarahkan ke folder lain. Yang harus
+                diingat tetap satu kata, dan link yang sudah terlanjur dibagi tetap benar.
+            </p>
+            <p>
+                Kalau malas mikir nama, kodenya bisa dibikin acak. Huruf dan angka yang gampang ketukar, kayak l dengan
+                1 atau O dengan 0, sengaja nggak dipakai, jadi tetap aman dibaca dan diketik ulang.
+            </p>
+            <p>
+                Di dashboard, tiap link punya hitungan klik dan ikon situs tujuannya. Sekilas langsung kelihatan mana
+                link Drive, mana link form, dan apakah link tugas yang kubagi sudah dibuka teman-teman atau belum.
+            </p>
+            <p>
+                Buat yang penasaran sama dalamnya, ini yang terjadi di server tiap kali link pendek dibuka:
+            </p>
+            <figure>
+                <picture>
+                    <source media="(min-width: 768px)" srcset="url-shortener_2-desktop.svg" width="680" height="330" />
+                    <img src="url-shortener_2.svg" width="380" height="510" loading="lazy"
+                    alt="Alur teknis: public/index.php menerima request, Router::dispatch() mencocokkan pola kode, follow() memanggil recordClick() yang menambah hitungan klik dan mengambil target_url, lalu server membalas 302 ke tujuan atau 404 kalau kodenya tidak ada." />
+                </picture>
+                <figcaption>Satu request link pendek di dalam psychic-system.</figcaption>
+            </figure>
+            <p>
+                Cara ini tentu ada batasnya. Link pendek itu bukan link rahasia. Siapa pun yang menebak
+                <code>/print</code> bakal sampai ke folder-nya tanpa perlu login. Kalau isinya pribadi, pakai kode
+                acak dan atur izinnya di Drive.
+            </p>
+            <p>
+                Semua link juga bergantung ke satu server. Kalau server-nya mati atau domain-nya habis, semuanya ikut
+                mati. Hitungan kliknya pun cuma angka, tanpa keterangan kapan dan dari mana.
+            </p>
+            <p>
+                Jadi saranku kode program ini cukup dipakai kalau cuma pengen link yang rapi, gampang diingat,
+                dan bisa diganti kapan aja.
+            </p>
+        </div>
+    </div>
+    <a class="back-to-index" href="/">/root</a>
+</body>
+
+</html>

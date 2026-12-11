@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>McMaster-Carr Image Sprites</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <meta name="description"
+        content="Script Python yang menggabungkan banyak gambar jadi satu sprite sheet ala McMaster-Carr, lalu membuat CSS untuk memecahnya lagi di halaman." />
+    <meta property="og:title" content="McMaster-Carr Image Sprites" />
+    <meta property="og:description"
+        content="Script Python yang menggabungkan banyak gambar jadi satu sprite sheet ala McMaster-Carr, lalu membuat CSS untuk memecahnya lagi di halaman." />
+    <style>
+        body { line-height: 1.5; max-width: 650px; margin: 50px auto; padding: 20px; }
+        nav a { margin-right: 10px; }
+        .name-link { color: black; text-shadow: 1px 1px 2px rgba(0,0,0,.1); text-decoration: none; font-size: 1.5em; font-weight: bold; }
+        h1 { font-size: 1.5em; margin: 0 0 .25em; }
+        .article-meta, .bc-meta, .meta { margin-bottom: 1em; }
+        .prose, article, main { line-height: 1.5; }
+        img, figure, table, pre { max-width: 100%; }
+        pre { overflow-x: auto; }
+        @media (max-width: 480px) { body { margin: 20px auto; } }
+        .back-to-index {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 10;
+            padding: 0.35rem 0.65rem;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        
+        <h1>McMaster-Carr Image Sprites</h1>
+        <div class="article-meta">26 November, 2026 · 2 menit</div>
+
+        <div class="prose">
+            <p>
+                Wes Bos pernah <a href="https://wesbos.com/tip/why-is-this-website-so-fast" target="_blank"
+                    rel="noopener">membedah</a> kenapa situs McMaster-Carr itu bisa secepat itu. Triknya banyak, dan ada satu yang
+                bikin aku pengen niru sendiri, yaitu cara mereka nampilin gambar.
+            </p>
+            <p>
+                Bayangin kalian buka halaman yang isinya 100 gambar baut yang beda-beda.
+            </p>
+            <p>
+                Di website biasa, browser harus minta gambarnya satu per satu ke server, sampai 100 kali. Bolak-balik
+                ini makan waktu. Gambarnya muncul satu-satu, istilahnya pop-in, dan tulisan di sekitarnya kadang ikut
+                loncat tiap ada gambar yang baru selesai dimuat.
+            </p>
+            <p>
+                McMaster-Carr nyusun ke-100 gambar baut itu berjejer rapi di dalam satu file besar, mirip lembaran
+                stiker. Namanya sprite sheet. Browser cukup unduh satu file itu sekali jalan.
+            </p>
+            <p>
+                Terus gimana caranya tiap tempat di halaman cuma nampilin satu baut? Di sini CSS yang kerja. Tiap
+                gambar di halaman sebenarnya kotak kosong seukuran satu baut. Lembaran stikernya dipasang di belakang
+                kotak itu, lalu digeser sampai baut yang dimau pas di dalamnya. Semua kotak pakai lembaran yang sama,
+                cuma posisi gesernya yang beda.
+            </p>
+            <p>
+                Ukuran kotaknya juga sudah ditentukan dari awal, jadi tempatnya sudah siap sebelum gambarnya datang
+                dan halamannya nggak loncat. Ini juga salah satu trik McMaster-Carr.
+            </p>
+            <figure>
+                <picture>
+                    <source media="(min-width: 768px)" srcset="mcmaster-carr-image-sprites_1-desktop.svg" width="700"
+                        height="330" />
+                    <img src="mcmaster-carr-image-sprites_1.svg" width="380" height="540" loading="lazy"
+                        alt="Lima gambar terpisah, yaitu baut, mur, paku, ring, dan sekrup, biasanya butuh lima request. sprite_builder.py menumpuk kelimanya dari atas ke bawah jadi satu file, sprite.webp. Di halaman, CSS menggeser file itu ke posisi 0%, 25%, 50%, 75%, dan 100%, jadi tiap kotak cuma menampilkan potongannya sendiri." />
+                </picture>
+                <figcaption>Gambarnya digabung jadi satu file, lalu dipecah lagi oleh CSS di halaman.</figcaption>
+            </figure>
+            <p>
+                Nyusun lembaran kayak gitu dan ngitung posisi tiap gambarnya bakal repot kalau dikerjain manual. Jadi
+                aku bikin <a href="https://github.com/baguswjksn/friendly-waffle" target="_blank"
+                    rel="noopener">sprite builder</a>, script Python kecil buat niru cara McMaster-Carr.
+            </p>
+            <p>
+                Pakainya cukup kasih folder gambar. Semua gambar disamain ukurannya lalu ditumpuk jadi satu file WebP,
+                dan CSS-nya dicetak di terminal, tinggal ditempel ke halaman. Nggak perlu JavaScript.
+            </p>
+            <p>
+                Buat esai ini, aku coba ke lima gambar perkakas, versi kecil dari contoh 100 baut tadi:
+            </p>
+            <pre><code><span class="code-cmd">pip</span> install pillow
+<span class="code-cmd">python</span> sprite_builder.py perkakas/ <span class="code-flag">--cell</span> 280
+<span class="code-com">OK: 5 gambar -&gt; 1 sprite sheet (18.1 KB, asli 67.3 KB), hemat 4 request</span></code></pre>
+            <p>
+                Kelima gambar di bawah ini datang dari satu file 18 KB, jadi browser cuma bikin satu request buat
+                semuanya.
+            </p>
+            <figure>
+                <div class="demo">
+                    <span class="spr spr-baut" role="img" aria-label="Baut"></span>
+                    <span class="spr spr-mur" role="img" aria-label="Mur"></span>
+                    <span class="spr spr-paku" role="img" aria-label="Paku"></span>
+                    <span class="spr spr-ring" role="img" aria-label="Ring"></span>
+                    <span class="spr spr-sekrup" role="img" aria-label="Sekrup"></span>
+                </div>
+                <figcaption>Baut, mur, paku, ring, dan sekrup, semuanya potongan dari satu file.</figcaption>
+            </figure>
+            <p>
+                Beberapa esai di blog ini juga sudah pakai script ini. Empat screenshot di
+                <a href="baca-epub-tanpa-aplikasi">Baca EPUB tanpa Aplikasi</a>, misalnya, sebenarnya satu file WebP
+                sekitar 211 KB.
+            </p>
+            <p>
+                Isi script-nya sendiri nggak panjang, sekitar 200 baris.
+            </p>
+            <figure>
+                <picture>
+                    <source media="(min-width: 768px)" srcset="mcmaster-carr-image-sprites_2-desktop.svg" width="700"
+                        height="330" />
+                    <img src="mcmaster-carr-image-sprites_2.svg" width="380" height="674" loading="lazy"
+                        alt="Alur di dalam sprite_builder.py: collect() mengambil gambar dari folder dan mengurutkannya. Untuk tiap gambar, load_rgba() membukanya dan fit_image() menyamakan ukurannya. File yang rusak dilewati. build_sheet() menumpuk semua gambar jadi satu file, build_css() menghitung posisi tiap gambar, dan build_html() mencetak satu span per gambar." />
+                </picture>
+                <figcaption>Alur di dalam script, buat yang penasaran.</figcaption>
+            </figure>
+            <p>
+                Batas dari cara ini semua gambar dipaksa masuk ke ukuran yang sama, jadi gambar yang rasionya
+                beda bakal dapat ruang kosong atau terpotong. Satu sheet juga nggak bisa nampung gambar tanpa batas.
+                Dengan gambar 576×324 piksel, mentok di 50 gambar.
+            </p>
+            <p>
+                Kalau gambarnya ditambah atau urutannya berubah, CSS-nya harus ditempel ulang. Ganti satu gambar juga
+                berarti browser harus unduh ulang seluruh lembarannya.
+            </p>
+        </div>
+    </div>
+    <a class="back-to-index" href="/">/root</a>
+</body>
+
+</html>
