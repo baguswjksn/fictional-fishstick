@@ -4,11 +4,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>McMaster-Carr Image Sprites</title>
+    <title>Tentang McMaster-Carr</title>
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <meta name="description"
         content="Script Python yang menggabungkan banyak gambar jadi satu sprite sheet ala McMaster-Carr, lalu membuat CSS untuk memecahnya lagi di halaman." />
-    <meta property="og:title" content="McMaster-Carr Image Sprites" />
+    <meta property="og:title" content="Tentang McMaster-Carr" />
     <meta property="og:description"
         content="Script Python yang menggabungkan banyak gambar jadi satu sprite sheet ala McMaster-Carr, lalu membuat CSS untuk memecahnya lagi di halaman." />
     <style>
@@ -38,7 +38,7 @@
 <body>
     <div class="page">
         
-        <h1>McMaster-Carr Image Sprites</h1>
+        <h1>Tentang McMaster-Carr</h1>
         <div class="article-meta">26 November, 2026 · 2 menit</div>
 
         <div class="prose">
@@ -71,9 +71,9 @@
             </p>
             <figure>
                 <picture>
-                    <source media="(min-width: 768px)" srcset="mcmaster-carr-image-sprites_1-desktop.svg" width="700"
+                    <source media="(min-width: 768px)" srcset="mcmaster-carr_1-desktop.svg" width="700"
                         height="330" />
-                    <img src="mcmaster-carr-image-sprites_1.svg" width="380" height="540" loading="lazy"
+                    <img src="mcmaster-carr_1.svg" width="380" height="540" loading="lazy"
                         alt="Lima gambar terpisah, yaitu baut, mur, paku, ring, dan sekrup, biasanya butuh lima request. sprite_builder.py menumpuk kelimanya dari atas ke bawah jadi satu file, sprite.webp. Di halaman, CSS menggeser file itu ke posisi 0%, 25%, 50%, 75%, dan 100%, jadi tiap kotak cuma menampilkan potongannya sendiri." />
                 </picture>
                 <figcaption>Gambarnya digabung jadi satu file, lalu dipecah lagi oleh CSS di halaman.</figcaption>
@@ -109,7 +109,7 @@
             </figure>
             <p>
                 Beberapa esai di blog ini juga sudah pakai script ini. Empat screenshot di
-                <a href="baca-epub-tanpa-aplikasi">Baca EPUB tanpa Aplikasi</a>, misalnya, sebenarnya satu file WebP
+                <a href="baca-epub-di-browser">Baca EPUB di browser</a>, misalnya, sebenarnya satu file WebP
                 sekitar 211 KB.
             </p>
             <p>
@@ -117,9 +117,9 @@
             </p>
             <figure>
                 <picture>
-                    <source media="(min-width: 768px)" srcset="mcmaster-carr-image-sprites_2-desktop.svg" width="700"
+                    <source media="(min-width: 768px)" srcset="mcmaster-carr_2-desktop.svg" width="700"
                         height="330" />
-                    <img src="mcmaster-carr-image-sprites_2.svg" width="380" height="674" loading="lazy"
+                    <img src="mcmaster-carr_2.svg" width="380" height="674" loading="lazy"
                         alt="Alur di dalam sprite_builder.py: collect() mengambil gambar dari folder dan mengurutkannya. Untuk tiap gambar, load_rgba() membukanya dan fit_image() menyamakan ukurannya. File yang rusak dilewati. build_sheet() menumpuk semua gambar jadi satu file, build_css() menghitung posisi tiap gambar, dan build_html() mencetak satu span per gambar." />
                 </picture>
                 <figcaption>Alur di dalam script, buat yang penasaran.</figcaption>
