@@ -12,32 +12,48 @@
     <meta property="og:description"
         content="Satu script Bash tanpa agent yang ngabarin lewat Telegram saat CPU, RAM, atau disk server mulai kepenuhan, sebelum ada yang keburu mati." />
     <style>
-        body { line-height: 1.5; max-width: 650px; margin: 50px auto; padding: 20px; }
-        nav a { margin-right: 10px; }
-        .name-link { color: black; text-shadow: 1px 1px 2px rgba(0,0,0,.1); text-decoration: none; font-size: 1.5em; font-weight: bold; }
-        h1 { font-size: 1.5em; margin: 0 0 .25em; }
-        .article-meta, .bc-meta, .meta { margin-bottom: 1em; }
-        .prose, article, main { line-height: 1.5; }
-        img, figure, table, pre { max-width: 100%; }
-        pre { overflow-x: auto; }
-        @media (max-width: 480px) { body { margin: 20px auto; } }
-        .back-to-index {
+        * {
+            font-size: 1em;
+        }
+
+        body {
+            line-height: 1.5;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: monospace;
+            color: black;
+            background: #FFFCF0;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            margin: 0 0 .25em;
+        }
+
+        .article-meta {
+            margin-bottom: 1em;
+        }
+
+        .root {
             position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 10;
+            right: 1rem;
+            bottom: 1rem;
             padding: 0.35rem 0.65rem;
-            background: #000;
-            color: #fff;
             text-decoration: none;
-            border-radius: 3px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                margin: 20px auto;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="page">
-        
+
         <h1>Agentless Monitoring</h1>
         <div class="article-meta">31 Januari, 2026 · 3 menit</div>
 
@@ -96,9 +112,6 @@
                 atau ingat-ingat buat ngecek. Kalau nggak ada pesan, artinya aman. Kalau ada, isinya kira-kira kayak
                 gini:
             </p>
-            <pre><code>critical(2026-01-20 04:00:38)(hostname ip)
-Physical memory usage is now 23%, Top Processes
-(python3(29932)-(3.10%);multipathd(3587)-(2.70%);snapd(992)-(1.50%))</code></pre>
             <p>
                 Angka 23% itu dari waktu batasnya sengaja kuturunkan buat ngetes. Yang penting, pesannya nggak cuma
                 bilang RAM-nya tinggi, tapi juga proses mana yang paling boros. Jadi sebelum login ke server pun aku
@@ -130,7 +143,7 @@ Physical memory usage is now 23%, Top Processes
             </p>
         </div>
     </div>
-    <a class="back-to-index" href="/">/root</a>
+    <a class="root" href="/">/root</a>
 </body>
 
 </html>

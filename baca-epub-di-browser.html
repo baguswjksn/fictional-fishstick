@@ -12,32 +12,113 @@
     <meta property="og:description"
         content="Pembaca EPUB dalam satu file HTML, biar buku bisa dibaca di perangkat apa pun yang punya browser." />
     <style>
-        body { line-height: 1.5; max-width: 650px; margin: 50px auto; padding: 20px; }
-        nav a { margin-right: 10px; }
-        .name-link { color: black; text-shadow: 1px 1px 2px rgba(0,0,0,.1); text-decoration: none; font-size: 1.5em; font-weight: bold; }
-        h1 { font-size: 1.5em; margin: 0 0 .25em; }
-        .article-meta, .bc-meta, .meta { margin-bottom: 1em; }
-        .prose, article, main { line-height: 1.5; }
-        img, figure, table, pre { max-width: 100%; }
-        pre { overflow-x: auto; }
-        @media (max-width: 480px) { body { margin: 20px auto; } }
-        .back-to-index {
+        * {
+            font-size: 1em;
+        }
+
+        body {
+            line-height: 1.5;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: monospace;
+            color: black;
+            background-color: #FFFCF0;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            margin: 0 0 .25em;
+        }
+
+        .article-meta {
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                margin: 20px auto;
+            }
+        }
+
+        /* ---------- SPRITE ---------- */
+        .spr {
+            display: inline-block;
+            vertical-align: middle;
+            max-width: 100%;
+            background-repeat: no-repeat
+        }
+
+        .spr-screen-shot-2026-11-23-at-20-55-07,
+        .spr-screen-shot-2026-11-23-at-20-55-25,
+        .spr-screen-shot-2026-11-23-at-20-55-40,
+        .spr-screen-shot-2026-11-23-at-20-55-47 {
+            background-image: url("img/baca-epub-di-browser.webp")
+        }
+
+        .spr-screen-shot-2026-11-23-at-20-55-07 {
+            width: 752px;
+            aspect-ratio: 752/1336;
+            background-size: 100% 400%;
+            background-position: 0 0%
+        }
+
+        .spr-screen-shot-2026-11-23-at-20-55-25 {
+            width: 752px;
+            aspect-ratio: 752/1336;
+            background-size: 100% 400%;
+            background-position: 0 33.3333%
+        }
+
+        .spr-screen-shot-2026-11-23-at-20-55-40 {
+            width: 752px;
+            aspect-ratio: 752/1336;
+            background-size: 100% 400%;
+            background-position: 0 66.6667%
+        }
+
+        .spr-screen-shot-2026-11-23-at-20-55-47 {
+            width: 752px;
+            aspect-ratio: 752/1336;
+            background-size: 100% 400%;
+            background-position: 0 100%
+        }
+
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px
+        }
+
+        .shots {
+            grid-template-columns: repeat(4, 1fr)
+        }
+
+        .shots .spr {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 8px;
+            background-origin: border-box
+        }
+
+        .root {
             position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 10;
+            right: 1rem;
+            bottom: 1rem;
             padding: 0.35rem 0.65rem;
-            background: #000;
-            color: #fff;
             text-decoration: none;
-            border-radius: 3px;
         }
     </style>
 </head>
 
 <body>
     <div class="page">
-        
+
         <h1>Baca EPUB di browser</h1>
         <div class="article-meta">18 November, 2026 · 2 menit</div>
 
@@ -85,7 +166,6 @@
                     <span class="spr spr-screen-shot-2026-11-23-at-20-55-47" role="img"
                         aria-label="screen-shot-2026-11-23-at-20-55-47"></span>
                 </div>
-                <figcaption>Layar awal, sampul, halaman bab, dan menu.</figcaption>
             </figure>
             <p>
                 Posisi baca tiap buku dan ukuran huruf disimpan di browser. Besoknya tinggal pilih file yang sama, dan
@@ -93,7 +173,8 @@
             </p>
             <p>
                 Bikinnya juga nggak terlalu susah, soalnya EPUB itu cuma ZIP. Pembaca ZIP-nya kutulis sendiri,
-                panjangnya sekitar 20 baris, dan isi yang terkompres dibuka pakai fitur bawaan browser. Setelah itu tinggal
+                panjangnya sekitar 20 baris, dan isi yang terkompres dibuka pakai fitur bawaan browser. Setelah itu
+                tinggal
                 cari urutan babnya, lalu tampilkan satu per satu. Isi tiap bab itu halaman HTML biasa, dan nampilin HTML
                 memang kerjaan browser.
             </p>
@@ -109,7 +190,7 @@
             </p>
         </div>
     </div>
-    <a class="back-to-index" href="/">/root</a>
+    <a class="root" href="/">/root</a>
 </body>
 
 </html>

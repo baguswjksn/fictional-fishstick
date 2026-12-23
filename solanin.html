@@ -12,42 +12,69 @@
     <meta property="og:description"
         content="Catatan setelah baca Solanin karya Inio Asano: umur dua puluhan, mimpi yang mulai ditawar, dan hidup yang tetap jalan walau nggak semuanya baik-baik saja." />
     <style>
-        body { line-height: 1.5; max-width: 650px; margin: 50px auto; padding: 20px; }
-        nav a { margin-right: 10px; }
-        .name-link { color: black; text-shadow: 1px 1px 2px rgba(0,0,0,.1); text-decoration: none; font-size: 1.5em; font-weight: bold; }
-        h1 { font-size: 1.5em; margin: 0 0 .25em; }
-        .article-meta, .bc-meta, .meta { margin-bottom: 1em; }
-        .prose, article, main { line-height: 1.5; }
-        img, figure, table, pre { max-width: 100%; }
-        pre { overflow-x: auto; }
-        .spoiler-block { cursor: pointer; }
+        * {
+            font-size: 1em;
+        }
+
+        body {
+            line-height: 1.5;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: monospace;
+            color: black;
+            background: #FFFCF0;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            margin: 0 0 .25em;
+        }
+
+        .article-meta {
+            margin-bottom: 1em;
+        }
+
+        .root {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            padding: 0.35rem 0.65rem;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                margin: 20px auto;
+            }
+        }
+
+        .spoiler-block {
+            cursor: pointer;
+        }
+
         .spoiler-text {
-            background: #000;
-            color: #000;
+            background: #000000;
+            color: black;
             padding: 0 0.08em;
             -webkit-box-decoration-break: clone;
             box-decoration-break: clone;
         }
-        .spoiler-block.revealed { cursor: auto; }
-        .spoiler-block.revealed .spoiler-text { background: transparent; color: inherit; }
-        @media (max-width: 480px) { body { margin: 20px auto; } }
-        .back-to-index {
-            position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 10;
-            padding: 0.35rem 0.65rem;
-            background: #000;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 3px;
+
+        .spoiler-block.revealed {
+            cursor: auto;
+        }
+
+        .spoiler-block.revealed .spoiler-text {
+            background: transparent;
+            color: inherit;
         }
     </style>
 </head>
 
 <body>
     <div class="page">
-        
+
         <h1>Solanin</h1>
         <div class="article-meta">9 Mei, 2026 · 4-5 menit</div>
 
@@ -101,18 +128,21 @@
                 didiamkan terlalu lama di hidup yang sama, dan dari situ pelan-pelan tumbuh sesuatu yang pahit.
             </p>
             <p>
-                Solanin juga sebenarnya cara kentang melindungi diri waktu tertekan. Sinisme di umur dua puluhan kerjanya
+                Solanin juga sebenarnya cara kentang melindungi diri waktu tertekan. Sinisme di umur dua puluhan
+                kerjanya
                 mirip: pertahanan diri yang lama-lama meracuni pemiliknya.
             </p>
             <p>
                 Yang menarik, menerima keadaan di sini beda sama menyerah. Menyerah berarti berhenti peduli. Meiko dan
-                teman-temannya tetap peduli, mereka cuma mulai sadar hidup bisa diatur sampai batas tertentu, dan sisanya
+                teman-temannya tetap peduli, mereka cuma mulai sadar hidup bisa diatur sampai batas tertentu, dan
+                sisanya
                 harus diterima tanpa penjelasan.
             </p>
             <div class="spoiler-block" onclick="revealBlock(this)">
                 <p>
                     <span class="spoiler-text">Itu paling kerasa setelah tragedi di pertengahan cerita. Meiko akhirnya
-                        naik panggung dan menyanyikan lagu yang ditulis Taneda. Itu nggak mengembalikan apa pun dan nggak
+                        naik panggung dan menyanyikan lagu yang ditulis Taneda. Itu nggak mengembalikan apa pun dan
+                        nggak
                         bikin hidupnya jadi jelas, tapi dia tetap berdiri di situ.</span>
                 </p>
             </div>
@@ -121,7 +151,8 @@
                 jauh lebih memuaskan daripada akhir yang terlalu rapi.
             </p>
             <p>
-                Pertanyaan soal mimpi dan kenyataan tadi nggak pernah dijawab. Besok tetap datang, tagihan tetap ada, dan
+                Pertanyaan soal mimpi dan kenyataan tadi nggak pernah dijawab. Besok tetap datang, tagihan tetap ada,
+                dan
                 Meiko tetap jalan.
             </p>
         </div>
@@ -131,5 +162,5 @@
             blockEl.classList.add("revealed");
         }
     </script>
-    <a class="back-to-index" href="/">/root</a>
+    <a class="root" href="/">/root</a>
 </body>

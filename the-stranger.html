@@ -12,35 +12,50 @@
     <meta property="og:description"
         content="Ibunya meninggal dan Meursault nggak nangis. Novel Camus ini menyajikan absurdisme, gagasan bahwa hidup nggak punya makna bawaan, lewat narasi pendek dan datar." />
     <style>
-        body { line-height: 1.5; max-width: 650px; margin: 50px auto; padding: 20px; }
-        nav a { margin-right: 10px; }
-        .name-link { color: black; text-shadow: 1px 1px 2px rgba(0,0,0,.1); text-decoration: none; font-size: 1.5em; font-weight: bold; }
-        h1 { font-size: 1.5em; margin: 0 0 .25em; }
-        .article-meta, .bc-meta, .meta { margin-bottom: 1em; }
-        .prose, article, main { line-height: 1.5; }
-        img, figure, table, pre { max-width: 100%; }
-        pre { overflow-x: auto; }
-        @media (max-width: 480px) { body { margin: 20px auto; } }
-        .back-to-index {
+        * {
+            font-size: 1em;
+        }
+
+        body {
+            line-height: 1.5;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: monospace;
+            color: black;
+            background: #FFFCF0;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            margin: 0 0 .25em;
+        }
+
+        .article-meta {
+            margin-bottom: 1em;
+        }
+
+        .root {
             position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 10;
+            right: 1rem;
+            bottom: 1rem;
             padding: 0.35rem 0.65rem;
-            background: #000;
-            color: #fff;
             text-decoration: none;
-            border-radius: 3px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                margin: 20px auto;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="page">
-        
+    <div>
         <h1>The Stranger</h1>
-        <div class="am">21 Juni, 2026 · 4-5 menit</div>
-        <div class="pr">
+        <div class="article-meta">21 Juni, 2026 · 4-5 menit</div>
+        <div>
             <p>
                 "Hari ini, Ibu meninggal. Atau mungkin kemarin, aku tidak tahu."
             </p>
@@ -122,7 +137,8 @@
                 lagi susah", dan Meursault hampir nggak pernah ngasih isyarat kaya gitu ke siapa pun.
             </p>
             <p>
-                Aturan sosial sering jadi cara paling gampang buat nunjukin kalau kita masih mikirin orang lain, walaupun yang
+                Aturan sosial sering jadi cara paling gampang buat nunjukin kalau kita masih mikirin orang lain,
+                walaupun yang
                 kita rasain saat itu nggak sepenuhnya cocok sama yang kita ucapin.
             </p>
             <p>
@@ -135,5 +151,5 @@
             </p>
         </div>
     </div>
-    <a class="back-to-index" href="/">/root</a>
+    <a class="root" href="/">/root</a>
 </body>
