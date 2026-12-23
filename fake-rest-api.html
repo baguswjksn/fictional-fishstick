@@ -71,14 +71,12 @@
         kelihatan rapi terus. Giliran ketemu data asli, nama produk yang panjang bikin layout berantakan, harga
         jutaan nggak muat di kartunya, dan daftar seratus item ternyata lambat di-scroll.
     </p>
-    <figure>
-        <picture>
-            <source media="(min-width: 768px)" srcset="img/fake-rest-api_1-desktop.svg" />
-            <img src="img/fake-rest-api_1.svg"
-                alt="Alur utama Jsons: pemilik menempel JSON, memberi nama, lalu menyimpannya sehingga jadi endpoint. Untuk setiap request API, Jsons membaca atau mengubah data dan membalas dengan respons JSON. Jika endpoint tidak ada, dibalas error 404." />
-        </picture>
-        <figcaption>Alur utama, dari menempel JSON sampai aplikasi menerima respons.</figcaption>
-    </figure>
+    <picture>
+        <source media="(min-width: 768px)" srcset="img/fake-rest-api_1-desktop.svg" />
+        <img src="img/fake-rest-api_1.svg"
+            alt="Alur utama Jsons: pemilik menempel JSON, memberi nama, lalu menyimpannya sehingga jadi endpoint. Untuk setiap request API, Jsons membaca atau mengubah data dan membalas dengan respons JSON. Jika endpoint tidak ada, dibalas error 404." />
+    </picture>
+    <figcaption>Alur utama, dari menempel JSON sampai aplikasi menerima respons.</figcaption>
     <p>
         Data tiruan kayak gitu juga nggak bisa diajak ngapa-ngapain. Tambah item, refresh, hilang. Nggak ada
         loading karena datanya langsung ada, dan nggak pernah gagal karena nggak ada server yang bisa mati. Dua
@@ -126,14 +124,12 @@
     </p>
     <pre><code>/products?delay=2000
 /products?status=500</code></pre>
-    <figure>
-        <picture>
-            <source media="(min-width: 768px)" srcset="img/fake-rest-api_2-desktop.svg" />
-            <img src="img/fake-rest-api_2.svg"
-                alt="Alur teknis Jsons: index.php menerima request, route() mengatur CORS dan OPTIONS, simulate() menangani delay dan status. Untuk setiap request API, api() mencocokkan nama dan id, find() mengambil data dari SQLite, send_list() atau pick() menyusun respons untuk GET, save_items() menyimpan perubahan untuk request tulis, lalu send() membalas JSON. Jika tidak ada, dibalas 404." />
-        </picture>
-        <figcaption>Yang terjadi di dalam <code>index.php</code> untuk setiap request.</figcaption>
-    </figure>
+    <picture>
+        <source media="(min-width: 768px)" srcset="img/fake-rest-api_2-desktop.svg" />
+        <img src="img/fake-rest-api_2.svg"
+            alt="Alur teknis Jsons: index.php menerima request, route() mengatur CORS dan OPTIONS, simulate() menangani delay dan status. Untuk setiap request API, api() mencocokkan nama dan id, find() mengambil data dari SQLite, send_list() atau pick() menyusun respons untuk GET, save_items() menyimpan perubahan untuk request tulis, lalu send() membalas JSON. Jika tidak ada, dibalas 404." />
+    </picture>
+    <figcaption>Yang terjadi di dalam <code>index.php</code> untuk setiap request.</figcaption>
     <p>
         Yang pertama bikin respons datang dua detik kemudian, yang kedua bikin server pura-pura error. Skeleton,
         spinner, dan pesan error yang biasanya nggak pernah kelihatan akhirnya bisa dicek.

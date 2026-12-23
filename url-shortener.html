@@ -12,7 +12,7 @@
     <meta property="og:description"
         content="URL shortener pribadi biar link kuliah yang panjang jadi satu kata yang gampang diingat, dan tujuannya bisa diganti tanpa membagikan link baru." />
     <style>
-      * {
+        * {
             font-size: 1em;
         }
 
@@ -93,14 +93,12 @@ example.com/tugas-diskrit</code></pre>
         Satu kata kayak gitu gampang diketik di komputer mana pun, gampang diucapkan, dan gampang ditulis di
         papan tulis. Nggak perlu lagi nyari di chat lama.
     </p>
-    <figure>
         <picture>
             <source media="(min-width: 768px)" srcset="img/url-shortener_1-desktop.svg" width="680" height="330" />
             <img src="img/url-shortener_1.svg" width="380" height="594" loading="lazy"
                 alt="Alur utama: pemilik login ke dashboard, membuat link pendek, lalu membagikannya. Setiap kali link pendek diklik, sistem mencari link aslinya dan mengarahkan pengunjung ke situs tujuan." />
         </picture>
         <figcaption>Alur utama, dari bikin link sampai pengunjung tiba di tujuan.</figcaption>
-    </figure>
     <p>
         Yang paling berguna justru ini: tujuan link bisa diganti tanpa mengganti namanya. Minggu ini
         <code>/print</code> mengarah ke satu folder, minggu depan tinggal diarahkan ke folder lain. Yang harus
@@ -117,14 +115,12 @@ example.com/tugas-diskrit</code></pre>
     <p>
         Buat yang penasaran sama dalamnya, ini yang terjadi di server tiap kali link pendek dibuka:
     </p>
-    <figure>
-        <picture>
-            <source media="(min-width: 768px)" srcset="img/url-shortener_2-desktop.svg" width="680" height="330" />
-            <img src="img/url-shortener_2.svg" width="380" height="510" loading="lazy"
-                alt="Alur teknis: public/index.php menerima request, Router::dispatch() mencocokkan pola kode, follow() memanggil recordClick() yang menambah hitungan klik dan mengambil target_url, lalu server membalas 302 ke tujuan atau 404 kalau kodenya tidak ada." />
-        </picture>
-        <figcaption>Satu request link pendek di dalam psychic-system.</figcaption>
-    </figure>
+    <picture>
+        <source media="(min-width: 768px)" srcset="img/url-shortener_2-desktop.svg" width="680" height="330" />
+        <img src="img/url-shortener_2.svg" width="380" height="510" loading="lazy"
+            alt="Alur teknis: public/index.php menerima request, Router::dispatch() mencocokkan pola kode, follow() memanggil recordClick() yang menambah hitungan klik dan mengambil target_url, lalu server membalas 302 ke tujuan atau 404 kalau kodenya tidak ada." />
+    </picture>
+    <figcaption>Satu request link pendek di dalam psychic-system.</figcaption>
     <p>
         Cara ini tentu ada batasnya. Link pendek itu bukan link rahasia. Siapa pun yang menebak
         <code>/print</code> bakal sampai ke folder-nya tanpa perlu login. Kalau isinya pribadi, pakai kode

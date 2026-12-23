@@ -139,21 +139,17 @@
         bisa punya banyak board, tiap board berisi beberapa lane, dan tiap lane berisi kartu-kartu tugas. Di
         kodenya, lane disebut list.
     </p>
-    <figure>
-        <span class="spr" role="img"
-            aria-label="Mockup board Tasklane bernama Website Kedai Kopi dengan empat lane: To Do, Doing, Review, dan Done. Tiap kartu menampilkan label, tenggat, jumlah komentar, progres checklist, dan avatar anggota."></span>
-        <figcaption>Mockup board, disusun dari kode frontend-nya dengan data contoh.</figcaption>
-    </figure>
+    <span class="spr" role="img"
+        aria-label="Mockup board Tasklane bernama Website Kedai Kopi dengan empat lane: To Do, Doing, Review, dan Done. Tiap kartu menampilkan label, tenggat, jumlah komentar, progres checklist, dan avatar anggota."></span>
+    <figcaption>Mockup board, disusun dari kode frontend-nya dengan data contoh.</figcaption>
     <p>
         Kartu itu bagian yang paling banyak makan tabel. Di dalamnya ada deskripsi, label, anggota, tenggat,
         checklist, cover, link, komentar, dan riwayat aktivitas. Selain deskripsi, masing-masing punya tabel
         sendiri di database, dan semuanya ikut terhapus begitu kartunya dihapus.
     </p>
-    <figure>
-        <span class="spr spr-2" role="img"
-            aria-label="Mockup detail kartu Halaman menu dan harga: deskripsi, checklist 3 dari 4, kolom komentar, serta anggota, label, tenggat, dan pilihan warna cover di sisi kanan."></span>
-        <figcaption>Detail kartu. Isinya di kiri, anggota sampai cover di kanan.</figcaption>
-    </figure>
+    <span class="spr spr-2" role="img"
+        aria-label="Mockup detail kartu Halaman menu dan harga: deskripsi, checklist 3 dari 4, kolom komentar, serta anggota, label, tenggat, dan pilihan warna cover di sisi kanan."></span>
+    <figcaption>Detail kartu. Isinya di kiri, anggota sampai cover di kanan.</figcaption>
     <p>
         Satu board juga bisa dibuka banyak orang dengan hak akses yang beda-beda. Ada yang cuma bisa lihat, ada
         yang bisa edit, dan ada admin yang boleh ngatur siapa saja yang punya akses. Hak itu dicek di middleware
@@ -173,11 +169,9 @@
         Angkanya juga harus tetap rapi. Kalau ada dua lane dengan angka yang sama, urutan yang muncul bisa beda
         dari yang barusan disusun.
     </p>
-    <figure>
-        <span class="spr spr-3" role="img"
-            aria-label="Mockup saat lane Review ditarik ke antara To Do dan Doing. Lane aslinya memudar di tempat lama, dan kotak bergaris putus-putus menandai tempat barunya."></span>
-        <figcaption>Lane Review lagi ditarik. Kotak putus-putus menandai tempat dia bakal mendarat.</figcaption>
-    </figure>
+    <span class="spr spr-3" role="img"
+        aria-label="Mockup saat lane Review ditarik ke antara To Do dan Doing. Lane aslinya memudar di tempat lama, dan kotak bergaris putus-putus menandai tempat barunya."></span>
+    <figcaption>Lane Review lagi ditarik. Kotak putus-putus menandai tempat dia bakal mendarat.</figcaption>
     <p>
         Kami sempat mentok di sini. Akhirnya kami tanya konsep troubleshoot-nya ke beberapa dosen, dan dari situ
         pelan-pelan ketemu caranya.
@@ -187,14 +181,12 @@
         backend cuma id lane dan posisi barunya, misalnya <code>PUT /list/11/order</code> dengan body
         <code>{ "position": 1 }</code>.
     </p>
-    <figure>
-        <picture>
-            <source media="(min-width: 768px)" srcset="img/kanban-ala-trello_1-desktop.svg" width="700" height="330" />
-            <img src="img/kanban-ala-trello_1.svg" width="380" height="510" loading="lazy"
-                alt="Alur swap lane: lane ditarik lalu dilepas di slot baru. Tiap kali lane dipindah, lane langsung digeser di layar, id lane dan posisi barunya dikirim ke server, lalu server menomori ulang semua lane. Kalau berhasil, board dimuat ulang dengan urutan baru. Kalau gagal, urutan lama kembali." />
-        </picture>
-        <figcaption>Alur swap lane, dari lane dilepas sampai urutannya tersimpan.</figcaption>
-    </figure>
+    <picture>
+        <source media="(min-width: 768px)" srcset="img/kanban-ala-trello_1-desktop.svg" width="700" height="330" />
+        <img src="img/kanban-ala-trello_1.svg" width="380" height="510" loading="lazy"
+            alt="Alur swap lane: lane ditarik lalu dilepas di slot baru. Tiap kali lane dipindah, lane langsung digeser di layar, id lane dan posisi barunya dikirim ke server, lalu server menomori ulang semua lane. Kalau berhasil, board dimuat ulang dengan urutan baru. Kalau gagal, urutan lama kembali." />
+    </picture>
+    <figcaption>Alur swap lane, dari lane dilepas sampai urutannya tersimpan.</figcaption>
     <p>
         Di backend, logikanya akhirnya cukup pendek. Ambil semua id lane di board sesuai urutan sekarang, cabut
         lane yang dipindah, lalu sisipkan lagi di posisi barunya. Kalau lane Review di gambar tadi punya id 11,
@@ -220,14 +212,12 @@
         Karena cuma satu UPDATE, semua angka berubah bareng. Nggak ada momen di mana sebagian lane sudah dapat
         nomor baru sementara sisanya belum.
     </p>
-    <figure>
-        <picture>
-            <source media="(min-width: 768px)" srcset="img/kanban-ala-trello_2-desktop.svg" width="700" height="330" />
-            <img src="img/kanban-ala-trello_2.svg" width="380" height="510" loading="lazy"
-                alt="Alur teknis swap lane: request PUT /list/11/order dengan position 1. listEditAuth() memastikan pengguna minimal punya hak edit, changeOrder() mengambil id semua lane lewat conn.query(), mencabut lane 11, lalu menyisipkannya di indeks 1. writePositions() menulis posisi 0 sampai 3 dalam satu UPDATE dengan CASE id, lalu server membalas 200. Request yang tidak sah ditolak dengan 400, 403, atau 404." />
-        </picture>
-        <figcaption>Yang terjadi di backend tiap kali urutan lane diganti.</figcaption>
-    </figure>
+    <picture>
+        <source media="(min-width: 768px)" srcset="img/kanban-ala-trello_2-desktop.svg" width="700" height="330" />
+        <img src="img/kanban-ala-trello_2.svg" width="380" height="510" loading="lazy"
+            alt="Alur teknis swap lane: request PUT /list/11/order dengan position 1. listEditAuth() memastikan pengguna minimal punya hak edit, changeOrder() mengambil id semua lane lewat conn.query(), mencabut lane 11, lalu menyisipkannya di indeks 1. writePositions() menulis posisi 0 sampai 3 dalam satu UPDATE dengan CASE id, lalu server membalas 200. Request yang tidak sah ditolak dengan 400, 403, atau 404." />
+    </picture>
+    <figcaption>Yang terjadi di backend tiap kali urutan lane diganti.</figcaption>
     <p>
         Kartu yang dipindah antar-lane pakai cara yang sama. Bedanya, kartunya dipindah dulu ke lane tujuan,
         baru kartu-kartu di lane itu yang dinomori ulang.
